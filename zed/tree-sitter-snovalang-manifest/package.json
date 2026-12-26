@@ -18,22 +18,17 @@
   "scripts": {
     "generate": "tree-sitter generate",
     "test": "tree-sitter test",
-    "release": "standard-version --commit-all",
+    "release": "commit-and-tag-version --commit-all",
     "tree-sitter": "./tree-sitter/target/release/tree-sitter"
-  },
-  "standard-version": {
-    "preset": "angular",
-    "scripts": {
-      "postbump": "rm -r docs && node scripts/generate-playground.js && git add docs"
-    }
   },
   "dependencies": {
     "nan": "^2.14.0"
   },
   "devDependencies": {
     "regexp-util": "1.2.2",
-    "standard-version": "7.0.0",
-    "tree-sitter-cli": "^0.25.9"
+    "tree-sitter-cli": "^0.25.9",
+    "commit-and-tag-version": "13.6.2",
+    "conventional-changelog-angular": "9.4.3"
   },
   "files": [
     "/src/",
@@ -53,5 +48,11 @@
       ],
       "injection-regex": "^toml$"
     }
-  ]
+  ],
+  "commit-and-tag-version": {
+    "preset": "angular",
+    "scripts": {
+      "postbump": "rm -r docs && node scripts/generate-playground.js && git add docs"
+    }
+  }
 }
