@@ -24,7 +24,7 @@ import {
   Trace,
 } from "vscode-languageclient/node";
 import type * as lsp from "vscode-languageclient";
-import { documentSelector, MANIFEST_FILENAMES, serverLaunch } from "./lspContract";
+import { documentSelector, MANIFEST_FILENAMES, managedLaunch } from "./lspContract";
 let client: LanguageClient | undefined;
 let bootQueue: Promise<void> = Promise.resolve();
 let bootGeneration = 0;
@@ -115,7 +115,7 @@ function createClient(log: OutputChannel): LanguageClient {
   const config = workspace.getConfiguration("mois");
   const traceServer = config.get<string>("trace.server", "off");
   const serverOptions: ServerOptions = {
-    ...serverLaunch(config.get<string>("lsp.serverPath"), config.get<string[]>("lsp.args")),
+    ...managedLaunch(config.get<string>("lsp.serverPath"), config.get<string[]>("lsp.args")),
     transport: TransportKind.stdio,
   };
 

@@ -19,6 +19,9 @@ if printf '%s\n' "$listing" | grep -q '^extension/server/'; then
   echo "Unexpected language server in VSIX" >&2
   exit 1
 fi
+for script in server.sh server.ps1; do
+  printf '%s\n' "$listing" | grep -qx "extension/bootstrap/$script" || exit 1
+done
 for asset in language-configuration.json syntaxes/snovalang.tmLanguage.json syntaxes/snovalang-manifest.tmLanguage.json snippets/snovalang.json; do
   printf '%s\n' "$listing" | grep -qx "extension/generated/$asset" || exit 1
 done

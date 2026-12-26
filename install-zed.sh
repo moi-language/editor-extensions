@@ -1,9 +1,15 @@
 #!/bin/sh
-# Install the prebuilt Snovalang Zed extension from the latest GitHub release.
+# Install the prebuilt Snovalang Zed extension from the pinned GitHub release.
 set -eu
 
-REPO="moislang/editor-extensions"
-URL="${SNOVA_ZED_URL:-https://github.com/${REPO}/releases/latest/download/snovalang-zed.tar.gz}"
+URL="${SNOVA_ZED_URL:-https://github.com/moislang/snova-lsp/releases/download/v1.2.0-beta.1/snovalang-zed.tar.gz}"
+case "$0" in
+  */install-zed.sh|install-zed.sh)
+    root=$(CDPATH= cd "$(dirname "$0")" && pwd)
+    if [ "${MOIS_SKIP_LSP_INSTALL:-}" != 1 ]; then
+      MOIS_INSTALL_ONLY=1 sh "$root/vscode/bootstrap/server.sh"
+    fi ;;
+esac
 
 command -v curl >/dev/null 2>&1 || { echo "curl is required" >&2; exit 1; }
 command -v tar >/dev/null 2>&1 || { echo "tar is required" >&2; exit 1; }
@@ -19,6 +25,11 @@ esac
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 curl -fL --retry 3 -o "$tmp/snovalang-zed.tar.gz" "$URL"
+if [ -z "${SNOVA_ZED_URL:-}" ]; then
+  if command -v sha256sum >/dev/null; then sum=$(sha256sum < "$tmp/snovalang-zed.tar.gz")
+  else sum=$(shasum -a 256 < "$tmp/snovalang-zed.tar.gz"); fi
+  [ "${sum%% *}" = "57167a6ae394ea10b4d08e935e83e11d257bd74abad3e63900c54a1d21804357" ] || { echo "Invalid editor package SHA-256" >&2; exit 1; }
+fi
 tar -xzf "$tmp/snovalang-zed.tar.gz" -C "$tmp"
 package="$tmp/snovalang"
 
@@ -46,5 +57,5 @@ rm -rf "$backup"
 rm -f "$ext_root/index.json"
 
 echo "Installed Snovalang to $installed"
-echo "Install mois-lsp separately and make sure it is on PATH."
+echo "Make sure the server directory is on the editor PATH."
 echo "Restart Zed, or run \"zed: reload extensions\" from the command palette."

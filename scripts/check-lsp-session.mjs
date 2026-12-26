@@ -1,3 +1,5 @@
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { spawn } from "node:child_process";
 import { deepStrictEqual } from "node:assert";
 import path from "node:path";
@@ -6,7 +8,12 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
-const { serverLaunch, SOURCE_LANGUAGE_ID } = require(path.join(root, "vscode/out/lspContract.js"));
+const { managedLaunch, serverLaunch, SOURCE_LANGUAGE_ID } = require(path.join(root, "vscode/out/lspContract.js"));
+const managed = managedLaunch(undefined, ["--stdio"]);
+assert(managed.args.some(arg => arg.endsWith(process.platform === "win32" ? "server.ps1" : "server.sh")), "missing automatic installer");
+deepStrictEqual(managed.args.slice(-1), ["--stdio"]);
+deepStrictEqual(managedLaunch("/custom/server", ["--stdio"]), { command: "/custom/server", args: ["--stdio"] });
+
 function fail(message) {
   console.error(message);
   process.exit(1);
@@ -148,13 +155,31 @@ deepStrictEqual(serverLaunch("/custom path/other", ["--config", "a b"]), {
 const launch = process.env.LSP_TEST_COMMAND
   ? serverLaunch(process.env.LSP_TEST_COMMAND)
   : serverLaunch(process.execPath, [path.join(root, "scripts/fake-server.mjs")]);
-const child = spawn(launch.command, launch.args, { stdio: ["pipe", "pipe", "inherit"] });
-const output = readMessages(child);
-child.stdin.end(Buffer.concat(requests(1).map(frame)));
-const messages = await output;
-const response = id => messages.find(m => m.id === id);
-assert(response(1)?.result?.capabilities, "initialize failed");
-assert(messages.some(m => m.method === "textDocument/publishDiagnostics"), "missing diagnostics");
-assert(response(2)?.result && response(3)?.result?.contents, "completion or hover failed");
-assert(response(9)?.result === null, "shutdown failed");
+async function session(launch, env) {
+  const child = spawn(launch.command, launch.args, { stdio: ["pipe", "pipe", "inherit"], env });
+  const output = readMessages(child);
+  child.stdin.end(Buffer.concat(requests(1).map(frame)));
+  const messages = await output;
+  const response = id => messages.find(m => m.id === id);
+  assert(response(1)?.result?.capabilities, "initialize failed");
+  assert(messages.some(m => m.method === "textDocument/publishDiagnostics"), "missing diagnostics");
+  assert(response(2)?.result && response(3)?.result?.contents, "completion or hover failed");
+  assert(response(9)?.result === null, "shutdown failed");
+}
+
+await session(launch, process.env);
 console.log("PASS external stdio client session");
+const dir = mkdtempSync(path.join(tmpdir(), "managed lsp "));
+try {
+  const win = process.platform === "win32";
+  writeFileSync(path.join(dir, win ? "mois-lsp.cmd" : "mois-lsp"),
+    win ? '@echo off\r\n"%TEST_NODE%" "%TEST_SERVER%"\r\n'
+        : '#!/bin/sh\nexec "$TEST_NODE" "$TEST_SERVER"\n', { mode: 0o700 });
+  await session(managedLaunch(), {
+    ...process.env, PATH: dir + path.delimiter + process.env.PATH,
+    TEST_NODE: process.execPath, TEST_SERVER: path.join(root, "scripts/fake-server.mjs"),
+  });
+  console.log("PASS managed stdio client session");
+} finally {
+  rmSync(dir, { recursive: true, force: true });
+}

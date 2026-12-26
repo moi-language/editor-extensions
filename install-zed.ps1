@@ -1,8 +1,15 @@
-# Install the prebuilt Snovalang Zed extension from the latest GitHub release.
+# Install the prebuilt Snovalang Zed extension from the pinned GitHub release.
 $ErrorActionPreference = "Stop"
 
-$repo = "moislang/editor-extensions"
-$url = if ($env:SNOVA_ZED_URL) { $env:SNOVA_ZED_URL } else { "https://github.com/$repo/releases/latest/download/snovalang-zed.tar.gz" }
+$url = if ($env:SNOVA_ZED_URL) { $env:SNOVA_ZED_URL } else { "https://github.com/moislang/snova-lsp/releases/download/v1.2.0-beta.1/snovalang-zed.tar.gz" }
+if ($PSScriptRoot -and $env:MOIS_SKIP_LSP_INSTALL -ne '1') {
+    $oldInstallOnly = $env:MOIS_INSTALL_ONLY
+    try {
+        $env:MOIS_INSTALL_ONLY = '1'
+        & "$PSScriptRoot/vscode/bootstrap/server.ps1"
+        if ($LASTEXITCODE) { throw 'LSP installation failed' }
+    } finally { $env:MOIS_INSTALL_ONLY = $oldInstallOnly }
+}
 $extRoot = Join-Path $env:LOCALAPPDATA "Zed\extensions"
 $installed = Join-Path $extRoot "installed\snovalang"
 $tmp = Join-Path $env:TEMP ("snovalang-zed-" + [guid]::NewGuid().ToString("n"))
@@ -11,6 +18,9 @@ New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 try {
     $archive = Join-Path $tmp "snovalang-zed.tar.gz"
     Invoke-WebRequest -Uri $url -OutFile $archive -UseBasicParsing
+    if (!$env:SNOVA_ZED_URL -and (Get-FileHash -LiteralPath $archive).Hash -ne '57167a6ae394ea10b4d08e935e83e11d257bd74abad3e63900c54a1d21804357') {
+        throw 'Invalid editor package SHA-256'
+    }
     tar -xzf $archive -C $tmp
     $unpacked = Join-Path $tmp "snovalang"
     $required = @(
@@ -48,7 +58,7 @@ try {
     $index = Join-Path $extRoot "index.json"
     if (Test-Path $index) { Remove-Item -Force $index }
     Write-Host "Installed Snovalang to $installed"
-    Write-Host "Install mois-lsp separately and make sure it is on PATH."
+    Write-Host "Make sure the server directory is on the editor PATH."
     Write-Host "Restart Zed, or run 'zed: reload extensions' from the command palette."
 } finally {
     if (Test-Path $tmp) { Remove-Item -Recurse -Force $tmp }

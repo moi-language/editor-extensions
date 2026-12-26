@@ -31,7 +31,15 @@ class SnovaLspServerDescriptor(project: Project) : ProjectWideLspServerDescripto
 
     override fun createCommandLine(): GeneralCommandLine {
         val settings = SnovaSettings.getInstance()
-        val command = GeneralCommandLine(settings.serverPath.ifBlank { "mois-lsp" })
+        val path = settings.serverPath.ifBlank { "mois-lsp" }
+        val launch = if (path != "mois-lsp") listOf(path) else {
+            val bootstrap = requireNotNull(SnovaFiles.pluginDir()).resolve("bootstrap")
+            if (com.intellij.openapi.util.SystemInfo.isWindows) {
+                val powershell = Path.of(System.getenv("SystemRoot"), "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
+                listOf(powershell.toString(), "-NoProfile", "-NonInteractive", "-File", bootstrap.resolve("server.ps1").toString())
+            } else listOf("/bin/sh", bootstrap.resolve("server.sh").toString())
+        }
+        val command = GeneralCommandLine(launch)
             .withParentEnvironmentType(GeneralCommandLine.ParentEnvironmentType.CONSOLE)
             .withCharset(StandardCharsets.UTF_8)
             .withParameters(ParametersListUtil.parse(settings.serverArgs))
