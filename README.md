@@ -2,7 +2,7 @@
 
 ## Installation
 
-From this checkout, run `sh install.sh vscode` or `.\install.ps1 vscode`. Supply one or more of `vscode`, `cursor`, `jetbrains` and `zed`, or omit the names for the menu. These scripts install the server and the matching published editor package from v1.2.0-beta.1. Add `~/.local/bin` to the editor PATH for older packages. Set `MOIS_SKIP_LSP_INSTALL=1` when managing your own server. Custom package URLs must point to trusted files and bypass the pinned package checksum.
+From this checkout, run `sh install.sh vscode` or `.\install.ps1 vscode`. Supply one or more of `vscode`, `cursor`, `jetbrains` and `zed`, or omit the names for the menu. These scripts install the server and the matching published editor package from v1.2.0-beta.2. Add `~/.local/bin` to the editor PATH for older packages. Set `MOIS_SKIP_LSP_INSTALL=1` when managing your own server. Custom package URLs must point to trusted files and bypass the pinned package checksum.
 
 Clients built from this checkout also install the server on first use. Opening a `.moi` file starts the configured executable or looks for `mois-lsp` on PATH and in `~/.local/bin`. If missing, the launcher verifies the pinned server with SHA-256 and runs its self-test before installing it there. Existing installations are reused offline. Explicit executable paths bypass the installer. Syntax highlighting works without the server.
 

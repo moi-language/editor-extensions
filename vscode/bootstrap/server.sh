@@ -5,9 +5,9 @@ server=$(command -v mois-lsp || :)
 if [ -z "$server" ]; then server="$HOME/.local/bin/mois-lsp"; fi
 if [ ! -x "$server" ]; then
     case "$(uname -s)-$(uname -m)" in
-        Linux-x86_64|Linux-amd64) host=linux-x86_64; sha=63612159cf8d7b37e055810a0ca7ee27b4fdf1501bc342b65f413b71ad599da2 ;;
-        Linux-arm64|Linux-aarch64) host=linux-aarch64; sha=b3a81f21726a6f10d62bc5389b21d9aaa9b015e08bfe1023a75218cef8c1360c ;;
-        Darwin-arm64|Darwin-aarch64) host=darwin-aarch64; sha=d9a7155e331421ef840b8a18f60b9ced7ef60c55c4fe12350747e650f5b38451 ;;
+        Linux-x86_64|Linux-amd64) host=linux-x86_64; sha=13d7a5c975e928de6973dcd786a2f62a9ec9a220e0f451c12f5105f72465fe27 ;;
+        Linux-arm64|Linux-aarch64) host=linux-aarch64; sha=52e7cfe3d0a9359dcf0d490d2cc3acac0284d6e91bd273a06c7b08f62f891f5c ;;
+        Darwin-arm64|Darwin-aarch64) host=darwin-aarch64; sha=870011061ae831a6eafeef54db812b9252f77df18b0c3ddedc612030e69c39ff ;;
         *) echo 'No matching mois-lsp release. Configure a compatible server path.' >&2; exit 1 ;;
     esac
     (
@@ -16,7 +16,7 @@ if [ ! -x "$server" ]; then
         mkdir -p "$bin"
         tmp=$(mktemp -d "$bin/.mois-lsp.XXXXXXXX")
         trap 'rm -rf "$tmp"' EXIT
-        url="https://github.com/moislang/snova-lsp/releases/download/v1.2.0-beta.1/mois-lsp-$host.tar.gz"
+        url="https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/mois-lsp-$host.tar.gz"
         curl --proto '=https' --proto-redir '=https' --max-time 120 -fsSL --retry 2 -o "$tmp/archive" "$url"
         if command -v sha256sum >/dev/null; then sum=$(sha256sum < "$tmp/archive")
         else sum=$(shasum -a 256 < "$tmp/archive"); fi

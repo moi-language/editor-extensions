@@ -5,7 +5,7 @@
 # LSP API the plugin uses, so they are skipped.
 set -eu
 
-URL="${SNOVA_JETBRAINS_URL:-https://github.com/moislang/snova-lsp/releases/download/v1.2.0-beta.1/snovalang-jetbrains.zip}"
+URL="${SNOVA_JETBRAINS_URL:-https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/snovalang-jetbrains.zip}"
 case "$0" in
   */install-jetbrains.sh|install-jetbrains.sh)
     root=$(CDPATH= cd "$(dirname "$0")" && pwd)
@@ -32,7 +32,7 @@ curl -fL --retry 3 -o "$tmp/snovalang-jetbrains.zip" "$URL"
 if [ -z "${SNOVA_JETBRAINS_URL:-}" ]; then
   if command -v sha256sum >/dev/null; then sum=$(sha256sum < "$tmp/snovalang-jetbrains.zip")
   else sum=$(shasum -a 256 < "$tmp/snovalang-jetbrains.zip"); fi
-  [ "${sum%% *}" = "2cbf1506d63bb224bbb28c05aa1b25d45ed786151c0484225f52d37ddc05f1f8" ] || { echo "Invalid editor package SHA-256" >&2; exit 1; }
+  [ "${sum%% *}" = "deb246e373f3e7cbdc7fd11dcbc6fdf5159cda7351277a5d27b561d3ff62a5dc" ] || { echo "Invalid editor package SHA-256" >&2; exit 1; }
 fi
 unzip -q "$tmp/snovalang-jetbrains.zip" -d "$tmp/unpacked"
 plugin=$(ls "$tmp/unpacked" | head -n 1)

@@ -4,7 +4,7 @@
 # LSP API the plugin uses, so they are skipped.
 $ErrorActionPreference = "Stop"
 
-$url = if ($env:SNOVA_JETBRAINS_URL) { $env:SNOVA_JETBRAINS_URL } else { "https://github.com/moislang/snova-lsp/releases/download/v1.2.0-beta.1/snovalang-jetbrains.zip" }
+$url = if ($env:SNOVA_JETBRAINS_URL) { $env:SNOVA_JETBRAINS_URL } else { "https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/snovalang-jetbrains.zip" }
 if ($PSScriptRoot -and $env:MOIS_SKIP_LSP_INSTALL -ne '1') {
     $oldInstallOnly = $env:MOIS_INSTALL_ONLY
     try {
@@ -21,7 +21,7 @@ New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 try {
     $archive = Join-Path $tmp "snovalang-jetbrains.zip"
     Invoke-WebRequest -Uri $url -OutFile $archive -UseBasicParsing
-    if (!$env:SNOVA_JETBRAINS_URL -and (Get-FileHash -LiteralPath $archive).Hash -ne '2cbf1506d63bb224bbb28c05aa1b25d45ed786151c0484225f52d37ddc05f1f8') {
+    if (!$env:SNOVA_JETBRAINS_URL -and (Get-FileHash -LiteralPath $archive).Hash -ne 'deb246e373f3e7cbdc7fd11dcbc6fdf5159cda7351277a5d27b561d3ff62a5dc') {
         throw 'Invalid editor package SHA-256'
     }
     $unpacked = Join-Path $tmp "unpacked"
