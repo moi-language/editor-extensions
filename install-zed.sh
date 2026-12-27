@@ -2,7 +2,7 @@
 # Install the prebuilt Snovalang Zed extension from the pinned GitHub release.
 set -eu
 
-URL="${SNOVA_ZED_URL:-https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/snovalang-zed.tar.gz}"
+URL="${SNOVA_ZED_URL:-https://github.com/moislang/moi-lsp/releases/download/v1.2.1/snovalang-zed.tar.gz}"
 case "$0" in
   */install-zed.sh|install-zed.sh)
     root=$(CDPATH= cd "$(dirname "$0")" && pwd)
@@ -28,7 +28,7 @@ curl -fL --retry 3 -o "$tmp/snovalang-zed.tar.gz" "$URL"
 if [ -z "${SNOVA_ZED_URL:-}" ]; then
   if command -v sha256sum >/dev/null; then sum=$(sha256sum < "$tmp/snovalang-zed.tar.gz")
   else sum=$(shasum -a 256 < "$tmp/snovalang-zed.tar.gz"); fi
-  [ "${sum%% *}" = "f4280e38dfdd9b1e0f510b9e97a475143bb4639408ca4ed0a2d29040202626ab" ] || { echo "Invalid editor package SHA-256" >&2; exit 1; }
+  [ "${sum%% *}" = "1f622046d0d2100b29c0583eca32212c2c792f60cd0a51d8e64dee2200b651b1" ] || { echo "Invalid editor package SHA-256" >&2; exit 1; }
 fi
 tar -xzf "$tmp/snovalang-zed.tar.gz" -C "$tmp"
 package="$tmp/snovalang"

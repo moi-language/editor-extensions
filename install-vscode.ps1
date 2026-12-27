@@ -2,7 +2,7 @@
 #   .\install.ps1 vscode
 $ErrorActionPreference = "Stop"
 
-$url = if ($env:SNOVA_VSCODE_VSIX_URL) { $env:SNOVA_VSCODE_VSIX_URL } else { "https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/snovalang.vsix" }
+$url = if ($env:SNOVA_VSCODE_VSIX_URL) { $env:SNOVA_VSCODE_VSIX_URL } else { "https://github.com/moislang/moi-lsp/releases/download/v1.2.1/snovalang.vsix" }
 if ($PSScriptRoot -and $env:MOIS_SKIP_LSP_INSTALL -ne '1') {
     $oldInstallOnly = $env:MOIS_INSTALL_ONLY
     try {
@@ -15,7 +15,7 @@ $dest = Join-Path $env:TEMP ("snovalang-" + [guid]::NewGuid().ToString('N') + ".
 
 Write-Host "Downloading $url"
 Invoke-WebRequest -Uri $url -OutFile $dest -UseBasicParsing
-if (!$env:SNOVA_VSCODE_VSIX_URL -and (Get-FileHash -LiteralPath $dest).Hash -ne '28e544079ca7f8e1cb9043ec5c21d4dc7498eea661f7fad7dab5f8dc3b12e47b') {
+if (!$env:SNOVA_VSCODE_VSIX_URL -and (Get-FileHash -LiteralPath $dest).Hash -ne '7208c124d6fac0f5df683491b49e2f72fa6c61204401ad344641d159b0a76155') {
     throw 'Invalid editor package SHA-256'
 }
 
