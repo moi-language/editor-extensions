@@ -1,6 +1,6 @@
 # Moislang for VS Code and Cursor
 
-Open a `.moi` file to activate the language client. Install a stdio server separately and put `mois-lsp` on PATH or set its executable in User Settings.
+Open a `.moi` file to activate the language client. The client reuses `mois-lsp` or [installs it automatically](../README.md#installation). Set an executable in User Settings to use your own server.
 
 ```json
 {
