@@ -1,12 +1,18 @@
 #!/bin/sh
-# Install the prebuilt Snovalang plugin from the latest GitHub release into
+# Install the prebuilt Snovalang plugin from the pinned GitHub release into
 # every JetBrains IDE 2025.2 or newer found for this user. Restart the IDEs
 # afterwards. Open-source IntelliJ IDEA (IdeaIC) and PyCharm CE builds lack the
 # LSP API the plugin uses, so they are skipped.
 set -eu
 
-REPO="moislang/editor-extensions"
-URL="${SNOVA_JETBRAINS_URL:-https://github.com/${REPO}/releases/latest/download/snovalang-jetbrains.zip}"
+URL="${SNOVA_JETBRAINS_URL:-https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/snovalang-jetbrains.zip}"
+case "$0" in
+  */install-jetbrains.sh|install-jetbrains.sh)
+    root=$(CDPATH= cd "$(dirname "$0")" && pwd)
+    if [ "${MOIS_SKIP_LSP_INSTALL:-}" != 1 ]; then
+      MOIS_INSTALL_ONLY=1 sh "$root/vscode/bootstrap/server.sh"
+    fi ;;
+esac
 
 command -v curl >/dev/null 2>&1 || { echo "curl is required" >&2; exit 1; }
 command -v unzip >/dev/null 2>&1 || { echo "unzip is required" >&2; exit 1; }
@@ -23,6 +29,11 @@ esac
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 curl -fL --retry 3 -o "$tmp/snovalang-jetbrains.zip" "$URL"
+if [ -z "${SNOVA_JETBRAINS_URL:-}" ]; then
+  if command -v sha256sum >/dev/null; then sum=$(sha256sum < "$tmp/snovalang-jetbrains.zip")
+  else sum=$(shasum -a 256 < "$tmp/snovalang-jetbrains.zip"); fi
+  [ "${sum%% *}" = "deb246e373f3e7cbdc7fd11dcbc6fdf5159cda7351277a5d27b561d3ff62a5dc" ] || { echo "Invalid editor package SHA-256" >&2; exit 1; }
+fi
 unzip -q "$tmp/snovalang-jetbrains.zip" -d "$tmp/unpacked"
 plugin=$(ls "$tmp/unpacked" | head -n 1)
 [ -n "$plugin" ] && ls "$tmp/unpacked/$plugin/lib/"*.jar >/dev/null 2>&1 || {

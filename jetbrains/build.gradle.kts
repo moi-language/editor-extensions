@@ -62,6 +62,7 @@ tasks {
     prepareSandbox {
         into(intellijPlatform.projectName) {
             into("textmate/snovalang") { from(textMateDir) }
+            into("bootstrap") { from(repoRoot.dir("vscode/bootstrap")) }
         }
     }
 }

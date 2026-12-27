@@ -1,11 +1,18 @@
-# Install the prebuilt Snovalang plugin from the latest GitHub release into
+# Install the prebuilt Snovalang plugin from the pinned GitHub release into
 # every JetBrains IDE 2025.2 or newer found for this user. Restart the IDEs
 # afterwards. Open-source IntelliJ IDEA (IdeaIC) and PyCharm CE builds lack the
 # LSP API the plugin uses, so they are skipped.
 $ErrorActionPreference = "Stop"
 
-$repo = "moislang/editor-extensions"
-$url = if ($env:SNOVA_JETBRAINS_URL) { $env:SNOVA_JETBRAINS_URL } else { "https://github.com/$repo/releases/latest/download/snovalang-jetbrains.zip" }
+$url = if ($env:SNOVA_JETBRAINS_URL) { $env:SNOVA_JETBRAINS_URL } else { "https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/snovalang-jetbrains.zip" }
+if ($PSScriptRoot -and $env:MOIS_SKIP_LSP_INSTALL -ne '1') {
+    $oldInstallOnly = $env:MOIS_INSTALL_ONLY
+    try {
+        $env:MOIS_INSTALL_ONLY = '1'
+        & "$PSScriptRoot/vscode/bootstrap/server.ps1"
+        if ($LASTEXITCODE) { throw 'LSP installation failed' }
+    } finally { $env:MOIS_INSTALL_ONLY = $oldInstallOnly }
+}
 $configRoot = Join-Path $env:APPDATA "JetBrains"
 if (-not (Test-Path $configRoot)) { throw "No JetBrains IDE configuration found in $configRoot" }
 
@@ -14,6 +21,9 @@ New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 try {
     $archive = Join-Path $tmp "snovalang-jetbrains.zip"
     Invoke-WebRequest -Uri $url -OutFile $archive -UseBasicParsing
+    if (!$env:SNOVA_JETBRAINS_URL -and (Get-FileHash -LiteralPath $archive).Hash -ne 'deb246e373f3e7cbdc7fd11dcbc6fdf5159cda7351277a5d27b561d3ff62a5dc') {
+        throw 'Invalid editor package SHA-256'
+    }
     $unpacked = Join-Path $tmp "unpacked"
     Expand-Archive -Path $archive -DestinationPath $unpacked
     $plugin = Get-ChildItem $unpacked -Directory | Select-Object -First 1

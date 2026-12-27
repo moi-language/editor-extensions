@@ -1,7 +1,15 @@
 #!/usr/bin/env bash
 # install_ide.sh - Interactive IDE setup script
 # This script presents a checklist UI for selecting an IDE.
-# Requires "dialog" to be installed (e.g., apt-get install dialog).
+# Uses dialog when available.
+
+set -eu
+if ! command -v dialog >/dev/null; then
+  echo 'Choose editors separated by spaces (vscode cursor jetbrains zed)' >&2
+  read -r -a editors
+  if (( ${#editors[@]} == 0 )); then exit 0; fi
+  exec sh "$(dirname "$0")/install.sh" "${editors[@]}"
+fi
 
 OPTIONS=(
   "vscode" "Visual Studio Code" off
@@ -15,7 +23,7 @@ dialog --clear \
   --title "Choose a setup for your IDE" \
   --checklist "\n-- Toggle options using Space --\n-- Submit on Enter --" \
   16 50 3 \
-  "${OPTIONS[@]}" 2> "$TMPFILE"
+  "${OPTIONS[@]}" 2> "$TMPFILE" || { rm -f "$TMPFILE"; exit 0; }
 
 SELECTION=$(cat "$TMPFILE")
 rm -f "$TMPFILE"

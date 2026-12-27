@@ -1,6 +1,6 @@
 # Moislang for Zed
 
-Open a `.moi` file with `mois-lsp` available on the worktree PATH. To override the command, use the following in Zed settings.
+Open a `.moi` file to reuse `mois-lsp` or [install it automatically](../README.md#installation). To override the command, use the following in Zed settings.
 
 ```json
 {
