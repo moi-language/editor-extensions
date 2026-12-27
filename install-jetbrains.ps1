@@ -43,7 +43,7 @@ try {
         $target = Join-Path $plugins $plugin.Name
         if (Test-Path $target) { Remove-Item -Recurse -Force $target }
         Copy-Item -Recurse $plugin.FullName $target
-        Write-Host "Installed Snovalang into $($dir.Name) ($target)"
+        Write-Host "Installed Moi into $($dir.Name) ($target)"
         $count++
     }
     if ($count -eq 0) {

@@ -50,15 +50,15 @@ print_status "jetbrains" "JetBrains IDEs"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 if [[ $SELECTION == *"vscode"* ]]; then
-  echo "Installing Snovalang extension for VS Code..."
+  echo "Installing Moi extension for VS Code..."
   "$SCRIPT_DIR/install-vscode.sh"
 fi
 if [[ $SELECTION == *"zed"* ]]; then
-  echo "Installing Snovalang extension for Zed..."
+  echo "Installing Moi extension for Zed..."
   "$SCRIPT_DIR/install-zed.sh"
 fi
 if [[ $SELECTION == *"jetbrains"* ]]; then
-  echo "Installing Snovalang plugin for JetBrains IDEs..."
+  echo "Installing Moi plugin for JetBrains IDEs..."
   "$SCRIPT_DIR/install-jetbrains.sh"
 fi
 

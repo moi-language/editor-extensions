@@ -78,13 +78,13 @@ internal fun runTool(project: Project, title: String, args: List<String>, cwd: P
             .run()
     } catch (ex: ExecutionException) {
         notify(project, "Could not start ${commandLine.exePath}: ${ex.message}. " +
-            "Set the snl path in Settings | Languages & Frameworks | Snovalang.")
+            "Set the snl path in Settings | Languages & Frameworks | Moi.")
     }
 }
 
 private fun notify(project: Project, message: String) {
     NotificationGroupManager.getInstance()
-        .getNotificationGroup("Snovalang")
+        .getNotificationGroup("Moi")
         .createNotification(message, NotificationType.ERROR)
         .notify(project)
 }
@@ -93,14 +93,14 @@ class RunFileAction : SnlAction() {
     override val requiresFile = true
     override fun command(target: Target) = target.file
         ?.let { Result.success("run ${it.fileName}" to listOf("run", it.toString())) }
-        ?: fail("Open a Snovalang file to run.")
+        ?: fail("Open a Moi file to run.")
 }
 
 class CheckFileAction : SnlAction() {
     override val requiresFile = true
     override fun command(target: Target) = target.file
         ?.let { Result.success("check ${it.fileName}" to listOf("check", it.toString())) }
-        ?: fail("Open a Snovalang file to check.")
+        ?: fail("Open a Moi file to check.")
 }
 
 class CheckProjectAction : SnlAction() {
@@ -114,21 +114,21 @@ class BuildFileAction : SnlAction() {
     override val requiresFile = true
     override fun command(target: Target) = target.file
         ?.let { Result.success("build ${it.fileName}" to listOf("build", it.toString())) }
-        ?: fail("Open a Snovalang file to build.")
+        ?: fail("Open a Moi file to build.")
 }
 
 class BuildProjectAction : SnlAction() {
     override val requiresFile = false
     override fun command(target: Target) = target.project
         ?.let { Result.success("build project" to listOf("build", "--project", it.toString())) }
-        ?: fail("No Snovalang project found.")
+        ?: fail("No Moi project found.")
 }
 
 class RunProjectAction : SnlAction() {
     override val requiresFile = false
     override fun command(target: Target) = target.project
         ?.let { Result.success("run project" to listOf("run", "--project", it.toString())) }
-        ?: fail("No Snovalang project found.")
+        ?: fail("No Moi project found.")
 }
 
 class TidyAction : SnlAction() {

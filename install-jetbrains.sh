@@ -54,7 +54,7 @@ for dir in "$config_root"/*; do
   mkdir -p "$plugins"
   rm -rf "$plugins/$plugin"
   cp -R "$tmp/unpacked/$plugin" "$plugins/$plugin"
-  echo "Installed Snovalang into $name ($plugins/$plugin)"
+  echo "Installed Moi into $name ($plugins/$plugin)"
   count=$((count + 1))
 done
 

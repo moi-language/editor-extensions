@@ -35,5 +35,5 @@ Write-Host "Running $cli --install-extension $dest"
 & $cli --install-extension $dest
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 Remove-Item -LiteralPath $dest
-Write-Host "Snovalang is installed. Reload the window if the editor was already open."
+Write-Host "Moi is installed. Reload the window if the editor was already open."
 Write-Host "Diagnostics, completion, and navigation come from mois-lsp."

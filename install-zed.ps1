@@ -57,7 +57,7 @@ try {
     if (Test-Path $backup) { Remove-Item -Recurse -Force $backup }
     $index = Join-Path $extRoot "index.json"
     if (Test-Path $index) { Remove-Item -Force $index }
-    Write-Host "Installed Snovalang to $installed"
+    Write-Host "Installed Moi to $installed"
     Write-Host "Make sure the server directory is on the editor PATH."
     Write-Host "Restart Zed, or run 'zed: reload extensions' from the command palette."
 } finally {

@@ -1,7 +1,7 @@
 {
   "name": "snovalang",
-  "displayName": "Moislang",
-  "description": "Moislang syntax and an external stdio language client",
+  "displayName": "Moi",
+  "description": "Moi syntax and an external stdio language client",
   "version": "1.0.1",
   "publisher": "aggitech",
   "license": "Apache-2.0",
@@ -29,7 +29,7 @@
       {
         "id": "moislang",
         "aliases": [
-          "Moislang",
+          "Moi",
           "Mois"
         ],
         "extensions": [
@@ -46,7 +46,7 @@
       {
         "id": "snova-manifest",
         "aliases": [
-          "Snovalang Manifest",
+          "Moi Manifest",
           "mod.sns"
         ],
         "filenames": [
@@ -81,48 +81,48 @@
       {
         "command": "snova.restartServer",
         "title": "Restart Language Server",
-        "category": "Moislang"
+        "category": "Moi"
       },
       {
         "command": "snova.runFile",
         "title": "Run Current File (snl run)",
-        "category": "Snovalang",
+        "category": "Moi",
         "icon": "$(play)"
       },
       {
         "command": "snova.checkFile",
         "title": "Check Current File (snl check)",
-        "category": "Snovalang"
+        "category": "Moi"
       },
       {
         "command": "snova.checkProject",
         "title": "Check Project (snl check --project)",
-        "category": "Snovalang"
+        "category": "Moi"
       },
       {
         "command": "snova.buildFile",
         "title": "Build Current File (snl build)",
-        "category": "Snovalang"
+        "category": "Moi"
       },
       {
         "command": "snova.buildProject",
         "title": "Build Project (snl build --project)",
-        "category": "Snovalang"
+        "category": "Moi"
       },
       {
         "command": "snova.runProject",
         "title": "Run Project (snl run --project)",
-        "category": "Snovalang"
+        "category": "Moi"
       },
       {
         "command": "snova.tidyProject",
         "title": "Tidy Dependencies (snl tidy)",
-        "category": "Snovalang"
+        "category": "Moi"
       },
       {
         "command": "snova.getDependencies",
         "title": "Get Dependencies (snl get)",
-        "category": "Snovalang"
+        "category": "Moi"
       }
     ],
     "taskDefinitions": [
@@ -150,7 +150,7 @@
     },
     "configuration": {
       "type": "object",
-      "title": "Moislang",
+      "title": "Moi",
       "properties": {
         "mois.lsp.enabled": {
           "type": "boolean",

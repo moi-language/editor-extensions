@@ -1,4 +1,4 @@
-# Moislang editor extensions
+# Moi editor extensions
 
 ## Installation
 

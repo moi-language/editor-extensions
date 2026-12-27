@@ -1,9 +1,9 @@
 id = "snovalang"
-name = "Snovalang"
+name = "Moi"
 version = "1.0.1"
 schema_version = 1
 authors = ["Aggitech Team <dev@aggitech.com>"]
-description = "Moislang syntax and external stdio language client"
+description = "Moi syntax and external stdio language client"
 repository = "https://github.com/moislang/editor-extensions"
 
 [grammars.snovalang]
@@ -17,8 +17,8 @@ path = "zed/tree-sitter-snovalang-manifest"
 rev = "98412f8eef277f02ecc0b840cf26146d6f833e26"
 
 [language_servers.mois]
-name = "Moislang"
-languages = ["Moislang"]
+name = "Moi"
+languages = ["Moi"]
 
 [language_servers.mois.language_ids]
-"Moislang" = "moislang"
+"Moi" = "moislang"

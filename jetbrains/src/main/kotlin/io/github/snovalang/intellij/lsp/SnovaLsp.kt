@@ -33,7 +33,7 @@ class SnovaLspServerSupportProvider : LspServerSupportProvider {
     }
 }
 
-class SnovaLspServerDescriptor(project: Project) : ProjectWideLspServerDescriptor(project, "Moislang") {
+class SnovaLspServerDescriptor(project: Project) : ProjectWideLspServerDescriptor(project, "Moi") {
     override fun createInitializationOptions(): Any = mapOf("moilRunLenses" to true)
 
     override val lspCommandsSupport = object : LspCommandsSupport() {

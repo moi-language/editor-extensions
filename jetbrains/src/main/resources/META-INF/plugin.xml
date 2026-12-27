@@ -1,11 +1,11 @@
 <idea-plugin>
     <id>io.github.snovalang</id>
-    <name>Snovalang</name>
-    <vendor url="https://github.com/snovalang">Snovalang</vendor>
+    <name>Moi</name>
+    <vendor url="https://github.com/moislang">Moi</vendor>
 
     <description><![CDATA[
-    <p>Moislang syntax and stdio language client for .moi files.
-    Configure an external server under Languages &amp; Frameworks | Snovalang.</p>
+    <p>Moi syntax and stdio language client for .moi files.
+    Configure an external server under Languages &amp; Frameworks | Moi.</p>
     ]]></description>
 
     <!-- com.intellij.modules.lsp exists from 2025.2. Open-source IntelliJ IDEA builds and
@@ -23,9 +23,9 @@
         <applicationConfigurable
                 parentId="language"
                 id="io.github.snovalang.settings"
-                displayName="Snovalang"
+                displayName="Moi"
                 instance="io.github.snovalang.intellij.settings.SnovaConfigurable"/>
-        <notificationGroup id="Snovalang" displayType="BALLOON"/>
+        <notificationGroup id="Moi" displayType="BALLOON"/>
     </extensions>
 
     <extensions defaultExtensionNs="org.jetbrains.plugins.textmate">
@@ -33,7 +33,7 @@
     </extensions>
 
     <actions>
-        <group id="Snovalang.Tools" text="Snovalang" popup="true" icon="/icons/snovalang.svg">
+        <group id="Snovalang.Tools" text="Moi" popup="true" icon="/icons/snovalang.svg">
             <add-to-group group-id="ToolsMenu" anchor="last"/>
             <action id="Snovalang.RunFile" class="io.github.snovalang.intellij.actions.RunFileAction"
                     text="Run Current File (snl run)" icon="AllIcons.Actions.Execute"/>

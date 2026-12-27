@@ -43,7 +43,7 @@ intellijPlatform {
     buildSearchableOptions = false
     pluginConfiguration {
         id = "io.github.snovalang"
-        name = "Snovalang"
+        name = "Moi"
         version = providers.gradleProperty("pluginVersion")
         ideaVersion {
             sinceBuild = providers.gradleProperty("pluginSinceBuild")

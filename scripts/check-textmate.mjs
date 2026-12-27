@@ -3,10 +3,18 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
 const require = createRequire(new URL("../vscode/package.json", import.meta.url));
+// The display name can change independently of the installed extension and LSP IDs.
+for (const client of ["vscode", "textmate"]) {
+  const manifest = require(`../${client}/package.json`);
+  const language = manifest.contributes.languages.find(entry => entry.extensions?.includes(".moi"));
+  assert.equal(language.id, "moislang");
+  assert.equal(language.aliases[0], "Moi");
+}
 const textmate = require("vscode-textmate");
 const onig = require("vscode-oniguruma");
 await onig.loadWASM(readFileSync(require.resolve("vscode-oniguruma/release/onig.wasm")));
 const file = new URL("../vscode/generated/syntaxes/snovalang.tmLanguage.json", import.meta.url);
+assert.equal(JSON.parse(readFileSync(file, "utf8")).name, "Moi");
 const registry = new textmate.Registry({
   onigLib: Promise.resolve(onig),
   loadGrammar: async () => textmate.parseRawGrammar(readFileSync(file, "utf8"), file.pathname),

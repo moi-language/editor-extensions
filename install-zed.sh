@@ -56,6 +56,6 @@ fi
 rm -rf "$backup"
 rm -f "$ext_root/index.json"
 
-echo "Installed Snovalang to $installed"
+echo "Installed Moi to $installed"
 echo "Make sure the server directory is on the editor PATH."
 echo "Restart Zed, or run \"zed: reload extensions\" from the command palette."

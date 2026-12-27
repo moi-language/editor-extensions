@@ -52,5 +52,5 @@ fi
 trap 'rm -rf "$tmp"' EXIT
 echo "Running $cli --install-extension $dest"
 "$cli" --install-extension "$dest"
-echo "Snovalang is installed. Reload the window if the editor was already open."
+echo "Moi is installed. Reload the window if the editor was already open."
 echo "Diagnostics, completion, and navigation come from mois-lsp."
