@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
-const { managedLaunch, serverLaunch, SOURCE_LANGUAGE_ID } = require(path.join(root, "vscode/out/lspContract.js"));
+const { lensArgs, managedLaunch, serverLaunch, SOURCE_LANGUAGE_ID } = require(path.join(root, "vscode/out/lspContract.js"));
 const managed = managedLaunch(undefined, ["--stdio"]);
 assert(managed.args.some(arg => arg.endsWith(process.platform === "win32" ? "server.ps1" : "server.sh")), "missing automatic installer");
 deepStrictEqual(managed.args.slice(-1), ["--stdio"]);
@@ -197,3 +197,7 @@ try {
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }
+deepStrictEqual(lensArgs("Main.moi", false), ["run", "Main.moi"]);
+deepStrictEqual(lensArgs("A.test.moi", true, "math/add two"), ["test", "A.test.moi", "--filter", "math/add two"]);
+deepStrictEqual(lensArgs("Main.moi", true), undefined);
+deepStrictEqual(lensArgs("A.test.moi", true, "--help"), undefined);

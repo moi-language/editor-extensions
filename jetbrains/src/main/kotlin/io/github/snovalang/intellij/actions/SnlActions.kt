@@ -54,32 +54,32 @@ abstract class SnlAction : DumbAwareAction() {
         command(target).fold(
             onSuccess = { (title, args) ->
                 val cwd = target.project ?: target.file?.parent ?: project.basePath?.let(Path::of)
-                run(project, title, args, cwd)
+                runTool(project, title, args, cwd, SnovaSettings.getInstance().compilerPath)
             },
             onFailure = { notify(project, it.message ?: "Cannot run snl.") },
         )
     }
 
-    private fun run(project: Project, title: String, args: List<String>, cwd: Path?) {
-        FileDocumentManager.getInstance().saveAllDocuments()
-        val commandLine = GeneralCommandLine(listOf(SnovaSettings.getInstance().compilerPath) + args)
-            .withCharset(StandardCharsets.UTF_8)
-            .withParentEnvironmentType(GeneralCommandLine.ParentEnvironmentType.CONSOLE)
-        cwd?.let { commandLine.withWorkingDirectory(it) }
-        try {
-            val handler = ColoredProcessHandler(commandLine)
-            ProcessTerminatedListener.attach(handler)
-            RunContentExecutor(project, handler)
-                .withTitle("snl $title")
-                .withActivateToolWindow(true)
-                .run()
-        } catch (ex: ExecutionException) {
-            notify(project, "Could not start ${commandLine.exePath}: ${ex.message}. " +
-                "Set the snl path in Settings | Languages & Frameworks | Snovalang.")
-        }
-    }
-
     protected fun fail(message: String) = Result.failure<Pair<String, List<String>>>(IllegalStateException(message))
+}
+
+internal fun runTool(project: Project, title: String, args: List<String>, cwd: Path?, executable: String) {
+    FileDocumentManager.getInstance().saveAllDocuments()
+    val commandLine = GeneralCommandLine(listOf(executable) + args)
+        .withCharset(StandardCharsets.UTF_8)
+        .withParentEnvironmentType(GeneralCommandLine.ParentEnvironmentType.CONSOLE)
+    cwd?.let { commandLine.withWorkingDirectory(it) }
+    try {
+        val handler = ColoredProcessHandler(commandLine)
+        ProcessTerminatedListener.attach(handler)
+        RunContentExecutor(project, handler)
+            .withTitle("$executable $title")
+            .withActivateToolWindow(true)
+            .run()
+    } catch (ex: ExecutionException) {
+        notify(project, "Could not start ${commandLine.exePath}: ${ex.message}. " +
+            "Set the snl path in Settings | Languages & Frameworks | Snovalang.")
+    }
 }
 
 private fun notify(project: Project, message: String) {

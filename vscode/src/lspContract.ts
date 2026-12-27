@@ -13,7 +13,7 @@ export function managedLaunch(command?: string, args?: string[]) {
   return { command: "/bin/sh", args: [path.join(bootstrap, "server.sh"), ...launch.args] };
 }
 
-export const MANIFEST_FILENAMES = ["mod.sns", "snova.sns", "snova.mod", "snova.toml", "Snovalang.toml"];
+export const MANIFEST_FILENAMES = ["moislang.properties", "mod.sns", "snova.sns", "snova.mod", "snova.toml", "Snovalang.toml"];
 export const SOURCE_LANGUAGE_ID = "moislang";
 
 export function documentSelector() {
@@ -25,4 +25,11 @@ export function serverLaunch(path = "mois-lsp", args: string[] = []) {
     throw new Error("mois.lsp.args must contain strings");
   }
   return { command: path.trim() || "mois-lsp", args: [...args] };
+}
+
+export function lensArgs(file: string, test: boolean, filter?: unknown): string[] | undefined {
+  if (!file.endsWith(".moi") || test !== file.endsWith(".test.moi")) return;
+  if (filter === undefined) return [test ? "test" : "run", file];
+  if (!test || typeof filter !== "string" || !filter || filter.startsWith("-") || filter.includes("\0")) return;
+  return ["test", file, "--filter", filter];
 }

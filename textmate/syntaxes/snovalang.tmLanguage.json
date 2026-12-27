@@ -7,6 +7,7 @@
         { "include": "#strings" },
         { "include": "#chars" },
         { "include": "#numbers" },
+        { "include": "#enumVariants" },
         { "include": "#declarations" },
         { "include": "#keywords" },
         { "include": "#types" },
@@ -75,6 +76,40 @@
                 {
                     "name": "constant.numeric.integer.snova",
                     "match": "\\b\\d[\\d_]*[lL]?\\b"
+                }
+            ]
+        },
+        "enumVariants": {
+            "patterns": [
+                {
+                    "name": "meta.enum.snova",
+                    "begin": "\\b(enum)\\s+([A-Za-z_][A-Za-z0-9_]*)([^{};/]*)\\{",
+                    "beginCaptures": {
+                        "1": { "name": "keyword.declaration.snova" },
+                        "2": { "name": "entity.name.type.enum.snova" },
+                        "3": { "patterns": [{ "include": "#types" }] }
+                    },
+                    "end": "(?=\\}|\\b(?:public|private|protected|static|override|method|func)\\b)",
+                    "patterns": [
+                        { "include": "#comments" },
+                        {
+                            "match": "(?:^|(?<=[{,;]))\\s*([A-Za-z_][A-Za-z0-9_]*)\\b(?=\\s*(?:[(,;}=]|//|/\\*|$))",
+                            "captures": { "1": { "name": "constant.other.enum.snova" } }
+                        },
+                        {
+                            "begin": "\\(",
+                            "end": "\\)",
+                            "patterns": [{ "include": "$self" }]
+                        },
+                        { "include": "$self" }
+                    ]
+                },
+                {
+                    "match": "\\b([A-Z][A-Za-z0-9_]*)\\s*\\.\\s*([A-Z][A-Za-z0-9_]*)\\b(?=\\s*(?:->|\\())",
+                    "captures": {
+                        "1": { "name": "entity.name.type.enum.snova" },
+                        "2": { "name": "constant.other.enum.snova" }
+                    }
                 }
             ]
         },
@@ -160,7 +195,7 @@
             "patterns": [
                 {
                     "name": "support.type.primitive.snova",
-                    "match": "\\b(int|int8|int16|int32|int64|int128|long|byte|double|float|decimal|string|char|bool|any|unit)\\b"
+                    "match": "\\b(int|int8|int16|int32|int64|int128|int256|uint|uint8|uint16|uint32|uint64|uint128|uint256|float64|float128|float256|long|byte|double|float|decimal|string|char|bool|any|unit|void)\\b"
                 },
                 {
                     "name": "support.type.core.snova",

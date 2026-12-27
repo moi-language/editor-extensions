@@ -194,7 +194,7 @@
     "vscode:prepublish": "npm run compile",
     "compile": "node ../scripts/sync-textmate.mjs && tsc -p ./",
     "watch": "node ../scripts/sync-textmate.mjs && tsc -watch -p ./",
-    "test": "npm run compile && node ../scripts/check-lsp-session.mjs"
+    "test": "npm run compile && node ../scripts/check-textmate.mjs && node ../scripts/check-lsp-session.mjs"
   },
   "dependencies": {
     "vscode-languageclient": "^8.1.0"
@@ -202,6 +202,8 @@
   "devDependencies": {
     "@types/node": "^18.11.18",
     "@types/vscode": "^1.75.0",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.2.0"
   }
 }

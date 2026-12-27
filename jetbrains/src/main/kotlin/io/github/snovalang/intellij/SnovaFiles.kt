@@ -10,7 +10,7 @@ object SnovaFiles {
     val SOURCE_EXTENSIONS = setOf("moi", "snl", "sns")
 
     /** Legacy project manifests for toolchain actions. */
-    val MANIFEST_FILENAMES = listOf("mod.sns", "snova.sns", "snova.mod", "snova.toml", "Snovalang.toml")
+    val MANIFEST_FILENAMES = listOf("moislang.properties", "mod.sns", "snova.sns", "snova.mod", "snova.toml", "Snovalang.toml")
 
     fun isManifest(file: VirtualFile): Boolean = file.name in MANIFEST_FILENAMES
 

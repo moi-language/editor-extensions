@@ -24,7 +24,7 @@ import {
   Trace,
 } from "vscode-languageclient/node";
 import type * as lsp from "vscode-languageclient";
-import { documentSelector, MANIFEST_FILENAMES, managedLaunch } from "./lspContract";
+import { documentSelector, lensArgs, MANIFEST_FILENAMES, managedLaunch } from "./lspContract";
 let client: LanguageClient | undefined;
 let bootQueue: Promise<void> = Promise.resolve();
 let bootGeneration = 0;
@@ -83,7 +83,7 @@ function targetOf(args: PathArgs | undefined): { file?: string; project?: string
 }
 
 /** Runs `snl <args>` as a task in `cwd`; no shell, so paths need no quoting. */
-async function runSnl(name: string, args: string[], cwd: string | undefined): Promise<unknown> {
+async function runSnl(name: string, args: string[], cwd: string | undefined, executable = compilerPath()): Promise<unknown> {
   await workspace.saveAll();
   const folder = cwd ? workspace.getWorkspaceFolder(Uri.file(cwd)) : undefined;
   const task = new Task(
@@ -91,7 +91,7 @@ async function runSnl(name: string, args: string[], cwd: string | undefined): Pr
     folder ?? TaskScope.Workspace,
     name,
     "snova",
-    new ProcessExecution(compilerPath(), args, cwd ? { cwd } : undefined),
+    new ProcessExecution(executable, args, cwd ? { cwd } : undefined),
     [],
   );
   return tasks.executeTask(task);
@@ -120,6 +120,7 @@ function createClient(log: OutputChannel): LanguageClient {
   };
 
   const clientOptions: LanguageClientOptions = {
+    initializationOptions: { moilRunLenses: true },
     documentSelector: documentSelector(),
     progressOnInitialization: true,
     outputChannel: log,
@@ -193,6 +194,19 @@ export function activate(context: ExtensionContext): void {
   const register = <T extends unknown[]>(id: string, fn: (...args: T) => unknown): void => {
     context.subscriptions.push(commands.registerCommand(id, (...args: unknown[]) => fn(...args as T)));
   };
+
+  function play(uri: string, test: boolean, filter?: unknown) {
+    if (!workspace.isTrusted || typeof uri !== "string") return;
+    const doc = workspace.textDocuments.find(d => d.uri.scheme === "file" && d.uri.toString() === uri);
+    if (!doc) return;
+    const file = doc.uri.fsPath;
+    const args = lensArgs(file, test, filter);
+    if (!args) return;
+    const cli = workspace.getConfiguration("snova").get<string>("compilerPath")?.trim();
+    return runSnl(args.join(" "), args, findProject(file) ?? path.dirname(file), cli && cli !== "snl" ? cli : "moil");
+  }
+  register("mois.runMain", (uri: string) => play(uri, false));
+  register("mois.runTest", (uri: string, filter?: string) => play(uri, true, filter));
 
   register("snova.restartServer", async () => {
     const ok = await boot(log);

@@ -127,6 +127,28 @@
 (call_expression
   (qualified_identifier) @function.call)
 
+; Only direct children of an enum body declare variants. A method body
+; can contain ordinary calls and identifiers with the same spelling.
+(type_declaration
+  "enum"
+  (block
+    (statement
+      (expression
+        [
+          (qualified_identifier . (identifier) @constant .)
+          (call_expression (qualified_identifier . (identifier) @constant .))
+        ]))))
+
+; Restrict the selector to the pattern expression before the arrow.
+((match_arm
+   . (expression
+       [
+         (qualified_identifier (identifier) @type . (identifier) @constant .)
+         (call_expression
+           (qualified_identifier (identifier) @type . (identifier) @constant .))
+       ]))
+ (#match? @type "^[A-Z]"))
+
 (new_expression
   (qualified_identifier) @type)
 
