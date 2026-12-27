@@ -68,7 +68,7 @@ function readMessages(child) {
 }
 
 const sample = "package demo\n\nfunc hello(): int {\n    return 1\n}\n";
-const changed = `${sample}// edited\n`;
+const changed = `${sample}func years(count: int): int { return count }\nfunc main(): int { return years(18) }\n`;
 const uri = "file:///tmp/demo/main.moi";
 function requests(idBase) {
   return [
@@ -143,6 +143,15 @@ function requests(idBase) {
         context: { diagnostics: [] },
       },
     },
+    {
+      jsonrpc: "2.0",
+      id: idBase + 9,
+      method: "textDocument/inlayHint",
+      params: {
+        textDocument: { uri },
+        range: { start: { line: 6, character: 0 }, end: { line: 7, character: 0 } },
+      },
+    },
     { jsonrpc: "2.0", id: idBase + 8, method: "shutdown", params: null },
     { jsonrpc: "2.0", method: "exit" },
   ];
@@ -162,6 +171,11 @@ async function session(launch, env) {
   const messages = await output;
   const response = id => messages.find(m => m.id === id);
   assert(response(1)?.result?.capabilities, "initialize failed");
+  if (response(1).result.capabilities.inlayHintProvider) {
+    const hint = response(10)?.result?.[0];
+    assert(hint?.label === "count:" && hint.kind === 2, "missing literal parameter name");
+    deepStrictEqual(hint.position, { line: 6, character: changed.split("\n")[6].indexOf("18") });
+  }
   assert(messages.some(m => m.method === "textDocument/publishDiagnostics"), "missing diagnostics");
   assert(response(2)?.result && response(3)?.result?.contents, "completion or hover failed");
   assert(response(9)?.result === null, "shutdown failed");
