@@ -7,7 +7,7 @@
 #   code --install-extension snovalang.vsix
 set -eu
 
-URL="${SNOVA_VSCODE_VSIX_URL:-https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/snovalang.vsix}"
+URL="${SNOVA_VSCODE_VSIX_URL:-https://github.com/moislang/moi-lsp/releases/download/v1.2.1/snovalang.vsix}"
 case "$0" in
   */install-vscode.sh|install-vscode.sh)
     root=$(CDPATH= cd "$(dirname "$0")" && pwd)
@@ -33,7 +33,7 @@ fi
 if [ -z "${SNOVA_VSCODE_VSIX_URL:-}" ]; then
   if command -v sha256sum >/dev/null; then sum=$(sha256sum < "$dest")
   else sum=$(shasum -a 256 < "$dest"); fi
-  [ "${sum%% *}" = "28e544079ca7f8e1cb9043ec5c21d4dc7498eea661f7fad7dab5f8dc3b12e47b" ] || { echo "Invalid editor package SHA-256" >&2; exit 1; }
+  [ "${sum%% *}" = "7208c124d6fac0f5df683491b49e2f72fa6c61204401ad344641d159b0a76155" ] || { echo "Invalid editor package SHA-256" >&2; exit 1; }
 fi
 cli="${VSCODE_CLI:-}"
 if [ -z "$cli" ]; then

@@ -1,7 +1,7 @@
 # Install the prebuilt Snovalang Zed extension from the pinned GitHub release.
 $ErrorActionPreference = "Stop"
 
-$url = if ($env:SNOVA_ZED_URL) { $env:SNOVA_ZED_URL } else { "https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/snovalang-zed.tar.gz" }
+$url = if ($env:SNOVA_ZED_URL) { $env:SNOVA_ZED_URL } else { "https://github.com/moislang/moi-lsp/releases/download/v1.2.1/snovalang-zed.tar.gz" }
 if ($PSScriptRoot -and $env:MOIS_SKIP_LSP_INSTALL -ne '1') {
     $oldInstallOnly = $env:MOIS_INSTALL_ONLY
     try {
@@ -18,7 +18,7 @@ New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 try {
     $archive = Join-Path $tmp "snovalang-zed.tar.gz"
     Invoke-WebRequest -Uri $url -OutFile $archive -UseBasicParsing
-    if (!$env:SNOVA_ZED_URL -and (Get-FileHash -LiteralPath $archive).Hash -ne 'f4280e38dfdd9b1e0f510b9e97a475143bb4639408ca4ed0a2d29040202626ab') {
+    if (!$env:SNOVA_ZED_URL -and (Get-FileHash -LiteralPath $archive).Hash -ne '1f622046d0d2100b29c0583eca32212c2c792f60cd0a51d8e64dee2200b651b1') {
         throw 'Invalid editor package SHA-256'
     }
     tar -xzf $archive -C $tmp

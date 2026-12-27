@@ -27,9 +27,9 @@ if (![IO.File]::Exists($server)) {
             throw 'Unexpected LSP installer SHA-256'
         }
         $archive = Join-Path $work 'server.tar.gz'
-        $sha = if ($platform -eq 'linux-x86_64') { '13d7a5c975e928de6973dcd786a2f62a9ec9a220e0f451c12f5105f72465fe27' }
-               else { '52e7cfe3d0a9359dcf0d490d2cc3acac0284d6e91bd273a06c7b08f62f891f5c' }
-        Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/mois-lsp-$platform.tar.gz" -OutFile $archive -TimeoutSec 120
+        $sha = if ($platform -eq 'linux-x86_64') { 'b94cdcfe6458f89964f944b3c0f1dbe4ee06b76754e9aa4a655ee883d6c1b17a' }
+               else { '389c651e1b61947fcb5b8e76395c6049709cea547df242bf2f28646625ba61f8' }
+        Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/moislang/moi-lsp/releases/download/v1.2.1/mois-lsp-$platform.tar.gz" -OutFile $archive -TimeoutSec 120
         if ((Get-FileHash -LiteralPath $archive).Hash -ne $sha) { throw 'Unexpected LSP archive SHA-256' }
         & tar.exe -xzf $archive -C $work mois-lsp
         if ($LASTEXITCODE) { throw 'Invalid LSP archive' }
