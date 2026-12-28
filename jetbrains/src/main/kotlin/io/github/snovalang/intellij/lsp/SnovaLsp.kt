@@ -24,7 +24,7 @@ class SnovaLspServerSupportProvider : LspServerSupportProvider {
     }
 }
 
-class SnovaLspServerDescriptor(project: Project) : ProjectWideLspServerDescriptor(project, "Moislang") {
+class SnovaLspServerDescriptor(project: Project) : ProjectWideLspServerDescriptor(project, "Moi") {
     override fun isSupportedFile(file: VirtualFile): Boolean = SnovaSettings.getInstance().serverEnabled && supports(file)
 
     override fun getLanguageId(file: VirtualFile): String = "moislang"

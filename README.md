@@ -1,4 +1,4 @@
-# Moislang editor extensions
+# Moi editor extensions
 
 ## Installation
 
@@ -27,3 +27,9 @@ Build each package independently from this repository.
 ```
 
 The VS Code and JetBrains builds read shared syntax data from `textmate/`. Zed uses its own Tree-sitter grammars. To test the VS Code launch contract, run `npm ci && npm test` in `vscode/`. The test uses a fixture process by default. Set `LSP_TEST_COMMAND` to a compatible external executable for an integration test.
+
+Use `moilang.properties` at the project root. VS Code and JetBrains
+recognize it for project discovery and still accept `moislang.properties`.
+Both remain ordinary properties files. Zed delegates project discovery to
+the language server. Use `Moi` as the Zed language settings key. Existing
+VS Code settings and the `moislang` LSP identifier remain compatible.

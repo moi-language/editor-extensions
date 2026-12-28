@@ -16,7 +16,7 @@ if [ ! -x "$server" ]; then
         mkdir -p "$bin"
         tmp=$(mktemp -d "$bin/.mois-lsp.XXXXXXXX")
         trap 'rm -rf "$tmp"' EXIT
-        url="https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/mois-lsp-$host.tar.gz"
+        url="https://github.com/moi-language/moi-lsp/releases/download/v1.2.0-beta.2/mois-lsp-$host.tar.gz"
         curl --proto '=https' --proto-redir '=https' --max-time 120 -fsSL --retry 2 -o "$tmp/archive" "$url"
         if command -v sha256sum >/dev/null; then sum=$(sha256sum < "$tmp/archive")
         else sum=$(shasum -a 256 < "$tmp/archive"); fi

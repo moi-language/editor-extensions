@@ -1,11 +1,11 @@
 #!/bin/sh
-# Install the prebuilt Snovalang plugin from the pinned GitHub release into
+# Install the prebuilt Moi plugin from the pinned GitHub release into
 # every JetBrains IDE 2025.2 or newer found for this user. Restart the IDEs
 # afterwards. Open-source IntelliJ IDEA (IdeaIC) and PyCharm CE builds lack the
 # LSP API the plugin uses, so they are skipped.
 set -eu
 
-URL="${SNOVA_JETBRAINS_URL:-https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/snovalang-jetbrains.zip}"
+URL="${SNOVA_JETBRAINS_URL:-https://github.com/moi-language/moi-lsp/releases/download/v1.2.0-beta.2/snovalang-jetbrains.zip}"
 case "$0" in
   */install-jetbrains.sh|install-jetbrains.sh)
     root=$(CDPATH= cd "$(dirname "$0")" && pwd)
@@ -54,7 +54,7 @@ for dir in "$config_root"/*; do
   mkdir -p "$plugins"
   rm -rf "$plugins/$plugin"
   cp -R "$tmp/unpacked/$plugin" "$plugins/$plugin"
-  echo "Installed Snovalang into $name ($plugins/$plugin)"
+  echo "Installed Moi into $name ($plugins/$plugin)"
   count=$((count + 1))
 done
 

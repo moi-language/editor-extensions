@@ -1,4 +1,4 @@
-name = "Moislang"
+name = "Moi"
 grammar = "snovalang"
 path_suffixes = ["moi"]
 tab_size = 4

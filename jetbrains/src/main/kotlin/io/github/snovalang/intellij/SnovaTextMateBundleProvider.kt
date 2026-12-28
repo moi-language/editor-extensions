@@ -12,6 +12,6 @@ class SnovaTextMateBundleProvider : TextMateBundleProvider {
     override fun getBundles(): List<TextMateBundleProvider.PluginBundle> {
         val bundle = SnovaFiles.pluginDir()?.resolve("textmate")?.resolve("snovalang") ?: return emptyList()
         if (!Files.isRegularFile(bundle.resolve("package.json"))) return emptyList()
-        return listOf(TextMateBundleProvider.PluginBundle("Snovalang", bundle))
+        return listOf(TextMateBundleProvider.PluginBundle("Moi", bundle))
     }
 }

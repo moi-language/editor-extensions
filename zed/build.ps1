@@ -44,7 +44,7 @@ if ($toolchains -notmatch "x86_64-pc-windows-gnu") {
 $profile = if ($Debug) { "debug" } else { "release" }
 $releaseFlag = if ($Debug) { "" } else { "--release" }
 
-Write-Host "Building Snovalang Zed extension ($profile)..." -ForegroundColor Cyan
+Write-Host "Building Moi Zed extension ($profile)..." -ForegroundColor Cyan
 $buildCmd = "cargo +$gnuToolchain build $releaseFlag"
 Invoke-Expression $buildCmd
 if ($LASTEXITCODE -ne 0) {

@@ -6,7 +6,7 @@ import com.intellij.openapi.util.IconLoader
 import com.intellij.openapi.vfs.VirtualFile
 import javax.swing.Icon
 
-/** TextMate files have a generic icon, so Snovalang files get theirs here. */
+/** TextMate files have a generic icon, so Moi files get theirs here. */
 class SnovaFileIconProvider : FileIconProvider {
     override fun getIcon(file: VirtualFile, flags: Int, project: Project?): Icon? =
         if (SnovaFiles.isSource(file) || SnovaFiles.isManifest(file)) FILE_ICON else null

@@ -1,8 +1,8 @@
-# Install the Snovalang VS Code extension from the pinned GitHub release.
+# Install the Moi VS Code extension from the pinned GitHub release.
 #   .\install.ps1 vscode
 $ErrorActionPreference = "Stop"
 
-$url = if ($env:SNOVA_VSCODE_VSIX_URL) { $env:SNOVA_VSCODE_VSIX_URL } else { "https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/snovalang.vsix" }
+$url = if ($env:SNOVA_VSCODE_VSIX_URL) { $env:SNOVA_VSCODE_VSIX_URL } else { "https://github.com/moi-language/moi-lsp/releases/download/v1.2.0-beta.2/snovalang.vsix" }
 if ($PSScriptRoot -and $env:MOIS_SKIP_LSP_INSTALL -ne '1') {
     $oldInstallOnly = $env:MOIS_INSTALL_ONLY
     try {
@@ -35,5 +35,5 @@ Write-Host "Running $cli --install-extension $dest"
 & $cli --install-extension $dest
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 Remove-Item -LiteralPath $dest
-Write-Host "Snovalang is installed. Reload the window if the editor was already open."
+Write-Host "Moi is installed. Reload the window if the editor was already open."
 Write-Host "Diagnostics, completion, and navigation come from mois-lsp."

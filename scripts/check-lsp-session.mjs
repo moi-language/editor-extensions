@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { readFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { spawn } from "node:child_process";
 import { deepStrictEqual } from "node:assert";
@@ -8,7 +8,17 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
-const { managedLaunch, serverLaunch, SOURCE_LANGUAGE_ID } = require(path.join(root, "vscode/out/lspContract.js"));
+const { MANIFEST_FILENAMES, managedLaunch, serverLaunch, SOURCE_LANGUAGE_ID } = require(path.join(root, "vscode/out/lspContract.js"));
+deepStrictEqual(MANIFEST_FILENAMES.slice(0, 2), ["moilang.properties", "moislang.properties"]);
+for (const file of ["vscode/package.json", "textmate/package.json"]) {
+  const [language] = require(path.join(root, file)).contributes.languages;
+  deepStrictEqual(language.id, "moislang");
+  deepStrictEqual(language.aliases[0], "Moi");
+}
+const zed = readFileSync(path.join(root, "zed/extension.toml"), "utf8");
+assert(zed.includes('"Moi" = "moislang"'), "Zed must map Moi to the stable LSP ID");
+const plugin = readFileSync(path.join(root, "jetbrains/src/main/resources/META-INF/plugin.xml"), "utf8");
+assert(plugin.includes("<name>Moi</name>"), "JetBrains must display Moi");
 const managed = managedLaunch(undefined, ["--stdio"]);
 assert(managed.args.some(arg => arg.endsWith(process.platform === "win32" ? "server.ps1" : "server.sh")), "missing automatic installer");
 deepStrictEqual(managed.args.slice(-1), ["--stdio"]);

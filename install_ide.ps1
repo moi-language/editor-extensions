@@ -55,17 +55,17 @@ Print-Status "zed"     "Zed"
 Print-Status "jetbrains" "JetBrains IDEs"
 
 if ($selectedTags -contains "vscode") {
-    Write-Host "Installing Snovalang extension for VS Code..." -ForegroundColor Cyan
+    Write-Host "Installing Moi extension for VS Code..." -ForegroundColor Cyan
     & "$PSScriptRoot\install-vscode.ps1"
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 if ($selectedTags -contains "zed") {
-    Write-Host "Installing Snovalang extension for Zed..." -ForegroundColor Cyan
+    Write-Host "Installing Moi extension for Zed..." -ForegroundColor Cyan
     & "$PSScriptRoot\install-zed.ps1"
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 if ($selectedTags -contains "jetbrains") {
-    Write-Host "Installing Snovalang plugin for JetBrains IDEs..." -ForegroundColor Cyan
+    Write-Host "Installing Moi plugin for JetBrains IDEs..." -ForegroundColor Cyan
     & "$PSScriptRoot\install-jetbrains.ps1"
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }

@@ -6,8 +6,8 @@
       {
         "id": "moislang",
         "aliases": [
-          "Moislang",
-          "Mois"
+          "Moi",
+          "Moilang"
         ],
         "extensions": [
           ".moi",
@@ -19,7 +19,7 @@
       {
         "id": "snova-manifest",
         "aliases": [
-          "Snovalang Manifest",
+          "Moi Manifest",
           "mod.sns"
         ],
         "filenames": [

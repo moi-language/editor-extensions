@@ -1,4 +1,6 @@
-# Moislang for Zed
+# Moi for Zed
+
+If you previously customized `languages.Moislang`, rename that key to `languages.Moi`. The language server key remains `mois`.
 
 Open a `.moi` file to reuse `mois-lsp` or [install it automatically](../README.md#installation). To override the command, use the following in Zed settings.
 
@@ -15,16 +17,16 @@ Open a `.moi` file to reuse `mois-lsp` or [install it automatically](../README.m
 }
 ```
 
-Use `"languages": { "Moislang": { "language_servers": [] } }` for syntax support alone. Run `cargo build --release --locked` to compile the client for wasm32-wasip2.
+Use `"languages": { "Moi": { "language_servers": [] } }` for syntax support alone. Run `cargo build --release --locked` to compile the client for wasm32-wasip2.
 
 ## Parameter hints
 
-With Mois LSP 1.2.1 or newer, enable hints for Moi files in Zed settings.
+With Moi LSP 1.2.1 or newer, enable hints for Moi files in Zed settings.
 
 ```json
 {
   "languages": {
-    "Moislang": {
+    "Moi": {
       "inlay_hints": { "enabled": true, "show_parameter_hints": true }
     }
   }
