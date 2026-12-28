@@ -9,8 +9,8 @@ object SnovaFiles {
     /** Source and script suffixes; the VS Code and Zed extensions also provide syntax support. */
     val SOURCE_EXTENSIONS = setOf("moi", "snl", "sns")
 
-    /** Legacy project manifests for toolchain actions. */
-    val MANIFEST_FILENAMES = listOf("mod.sns", "snova.sns", "snova.mod", "snova.toml", "Snovalang.toml")
+    /** Project manifests for toolchain actions. */
+    val MANIFEST_FILENAMES = listOf("moilang.properties", "moislang.properties", "mod.sns", "snova.sns", "snova.mod", "snova.toml", "Snovalang.toml")
 
     fun isManifest(file: VirtualFile): Boolean = file.name in MANIFEST_FILENAMES
 

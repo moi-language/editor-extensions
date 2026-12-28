@@ -1,8 +1,8 @@
 #!/bin/sh
-# Install the prebuilt Snovalang Zed extension from the pinned GitHub release.
+# Install the prebuilt Moi Zed extension from the pinned GitHub release.
 set -eu
 
-URL="${SNOVA_ZED_URL:-https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/snovalang-zed.tar.gz}"
+URL="${SNOVA_ZED_URL:-https://github.com/moi-language/moi-lsp/releases/download/v1.2.0-beta.2/snovalang-zed.tar.gz}"
 case "$0" in
   */install-zed.sh|install-zed.sh)
     root=$(CDPATH= cd "$(dirname "$0")" && pwd)
@@ -56,6 +56,6 @@ fi
 rm -rf "$backup"
 rm -f "$ext_root/index.json"
 
-echo "Installed Snovalang to $installed"
+echo "Installed Moi to $installed"
 echo "Make sure the server directory is on the editor PATH."
 echo "Restart Zed, or run \"zed: reload extensions\" from the command palette."

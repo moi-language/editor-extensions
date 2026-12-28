@@ -13,7 +13,7 @@ export function managedLaunch(command?: string, args?: string[]) {
   return { command: "/bin/sh", args: [path.join(bootstrap, "server.sh"), ...launch.args] };
 }
 
-export const MANIFEST_FILENAMES = ["mod.sns", "snova.sns", "snova.mod", "snova.toml", "Snovalang.toml"];
+export const MANIFEST_FILENAMES = ["moilang.properties", "moislang.properties", "mod.sns", "snova.sns", "snova.mod", "snova.toml", "Snovalang.toml"];
 export const SOURCE_LANGUAGE_ID = "moislang";
 
 export function documentSelector() {

@@ -1,4 +1,4 @@
-name = "Snovalang Manifest"
+name = "Moi Manifest"
 grammar = "snovalang_manifest"
 path_suffixes = ["mod.sns", "snova.sns", "snova.mod", "snova.toml", "Snovalang.toml"]
 tab_size = 2

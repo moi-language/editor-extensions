@@ -21,7 +21,7 @@ if (![IO.File]::Exists($server)) {
     [IO.Directory]::CreateDirectory($work) | Out-Null
     try {
         $installer = Join-Path $work 'install.ps1'
-        $url = 'https://raw.githubusercontent.com/moislang/moi-lsp/0e722961d2c9de81887fde514425d8966eef7b01/install.ps1'
+        $url = 'https://raw.githubusercontent.com/moi-language/moi-lsp/0e722961d2c9de81887fde514425d8966eef7b01/install.ps1'
         Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $installer -TimeoutSec 90
         if ((Get-FileHash -LiteralPath $installer).Hash -ne 'ae39ef524811ff7c770fe164f3670a681655f4857b7e9bca11b4a11af66a1273') {
             throw 'Unexpected LSP installer SHA-256'
@@ -29,7 +29,7 @@ if (![IO.File]::Exists($server)) {
         $archive = Join-Path $work 'server.tar.gz'
         $sha = if ($platform -eq 'linux-x86_64') { '13d7a5c975e928de6973dcd786a2f62a9ec9a220e0f451c12f5105f72465fe27' }
                else { '52e7cfe3d0a9359dcf0d490d2cc3acac0284d6e91bd273a06c7b08f62f891f5c' }
-        Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/mois-lsp-$platform.tar.gz" -OutFile $archive -TimeoutSec 120
+        Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/moi-language/moi-lsp/releases/download/v1.2.0-beta.2/mois-lsp-$platform.tar.gz" -OutFile $archive -TimeoutSec 120
         if ((Get-FileHash -LiteralPath $archive).Hash -ne $sha) { throw 'Unexpected LSP archive SHA-256' }
         & tar.exe -xzf $archive -C $work mois-lsp
         if ($LASTEXITCODE) { throw 'Invalid LSP archive' }

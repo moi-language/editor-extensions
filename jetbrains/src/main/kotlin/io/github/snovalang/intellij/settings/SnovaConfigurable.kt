@@ -9,12 +9,12 @@ import com.intellij.ui.dsl.builder.bindText
 import com.intellij.ui.dsl.builder.panel
 import io.github.snovalang.intellij.lsp.SnovaLsp
 
-class SnovaConfigurable : BoundConfigurable("Snovalang") {
+class SnovaConfigurable : BoundConfigurable("Moi") {
     private val settings = SnovaSettings.getInstance()
 
     override fun createPanel(): DialogPanel = panel {
         group("Language Server") {
-            row { checkBox("Enable Moislang language server").bindSelected(settings::serverEnabled) }
+            row { checkBox("Enable Moi language server").bindSelected(settings::serverEnabled) }
             row("Executable:") {
                 textField().bindText(settings::serverPath).align(AlignX.FILL)
                     .comment("Leave empty for mois-lsp on PATH or provide an absolute path.")

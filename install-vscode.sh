@@ -1,5 +1,5 @@
 #!/bin/sh
-# Install the Snovalang VS Code extension from the pinned GitHub release.
+# Install the Moi VS Code extension from the pinned GitHub release.
 #
 #   sh install.sh vscode
 #
@@ -7,7 +7,7 @@
 #   code --install-extension snovalang.vsix
 set -eu
 
-URL="${SNOVA_VSCODE_VSIX_URL:-https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/snovalang.vsix}"
+URL="${SNOVA_VSCODE_VSIX_URL:-https://github.com/moi-language/moi-lsp/releases/download/v1.2.0-beta.2/snovalang.vsix}"
 case "$0" in
   */install-vscode.sh|install-vscode.sh)
     root=$(CDPATH= cd "$(dirname "$0")" && pwd)
@@ -52,5 +52,5 @@ fi
 trap 'rm -rf "$tmp"' EXIT
 echo "Running $cli --install-extension $dest"
 "$cli" --install-extension "$dest"
-echo "Snovalang is installed. Reload the window if the editor was already open."
+echo "Moi is installed. Reload the window if the editor was already open."
 echo "Diagnostics, completion, and navigation come from mois-lsp."

@@ -1,7 +1,7 @@
-# Install the prebuilt Snovalang Zed extension from the pinned GitHub release.
+# Install the prebuilt Moi Zed extension from the pinned GitHub release.
 $ErrorActionPreference = "Stop"
 
-$url = if ($env:SNOVA_ZED_URL) { $env:SNOVA_ZED_URL } else { "https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/snovalang-zed.tar.gz" }
+$url = if ($env:SNOVA_ZED_URL) { $env:SNOVA_ZED_URL } else { "https://github.com/moi-language/moi-lsp/releases/download/v1.2.0-beta.2/snovalang-zed.tar.gz" }
 if ($PSScriptRoot -and $env:MOIS_SKIP_LSP_INSTALL -ne '1') {
     $oldInstallOnly = $env:MOIS_INSTALL_ONLY
     try {
@@ -57,7 +57,7 @@ try {
     if (Test-Path $backup) { Remove-Item -Recurse -Force $backup }
     $index = Join-Path $extRoot "index.json"
     if (Test-Path $index) { Remove-Item -Force $index }
-    Write-Host "Installed Snovalang to $installed"
+    Write-Host "Installed Moi to $installed"
     Write-Host "Make sure the server directory is on the editor PATH."
     Write-Host "Restart Zed, or run 'zed: reload extensions' from the command palette."
 } finally {

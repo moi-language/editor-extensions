@@ -1,4 +1,4 @@
-# Moislang for VS Code and Cursor
+# Moi for VS Code and Cursor
 
 Open a `.moi` file to activate the language client. The client reuses `mois-lsp` or [installs it automatically](../README.md#installation). Set an executable in User Settings to use your own server.
 
@@ -11,6 +11,6 @@ Open a `.moi` file to activate the language client. The client reuses `mois-lsp`
 }
 ```
 
-Enter each optional argument as a separate array element. Changes restart the client. To use highlighting and snippets alone, set `mois.lsp.enabled` to false. To retry after installing the server, run **Moislang – Restart Language Server** from the command palette.
+Enter each optional argument as a separate array element. Changes restart the client. To use highlighting and snippets alone, set `mois.lsp.enabled` to false. To retry after installing the server, run **Moi – Restart Language Server** from the command palette.
 
 Build with `npm ci && npm run compile`. This copies the shared TextMate assets and compiles TypeScript.

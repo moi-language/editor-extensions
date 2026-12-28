@@ -55,7 +55,7 @@ jobs:
             dist/snovalang-zed.tar.gz \
             dist/snovalang-jetbrains.zip \
             --target "$TARGET" \
-            --title "Snovalang v${VERSION}" \
+            --title "Moi v${VERSION}" \
             --generate-notes
       - name: Publish to VS Code registries when credentials exist
         env:

@@ -99,7 +99,7 @@ async function runSnl(name: string, args: string[], cwd: string | undefined): Pr
 
 function requireFile(file: string | undefined, what: string): file is string {
   if (!file) {
-    window.showErrorMessage(`Open a Snovalang file to ${what}.`);
+    window.showErrorMessage(`Open a Moi file to ${what}.`);
     return false;
   }
   return true;
@@ -108,7 +108,7 @@ function requireFile(file: string | undefined, what: string): file is string {
 function report(log: OutputChannel, err: unknown): void {
   const message = err instanceof Error ? err.message : String(err);
   log.show(true);
-  window.showErrorMessage(`Moislang: ${message} Check mois.lsp.serverPath.`);
+  window.showErrorMessage(`Moi: ${message} Check mois.lsp.serverPath.`);
 }
 
 function createClient(log: OutputChannel): LanguageClient {
@@ -127,7 +127,7 @@ function createClient(log: OutputChannel): LanguageClient {
 
   const next = new LanguageClient(
     "moisLanguageServer",
-    "Moislang Language Server",
+    "Moi Language Server",
     serverOptions,
     clientOptions,
   );
@@ -187,7 +187,7 @@ function boot(log: OutputChannel): Promise<boolean> {
 }
 
 export function activate(context: ExtensionContext): void {
-  const log = window.createOutputChannel("Moislang");
+  const log = window.createOutputChannel("Moi");
   context.subscriptions.push(log);
 
   const register = <T extends unknown[]>(id: string, fn: (...args: T) => unknown): void => {
@@ -196,7 +196,7 @@ export function activate(context: ExtensionContext): void {
 
   register("snova.restartServer", async () => {
     const ok = await boot(log);
-    if (ok) window.showInformationMessage("Moislang Language Server restarted.");
+    if (ok) window.showInformationMessage("Moi Language Server restarted.");
   });
 
   register("snova.run", (args?: PathArgs) => {
@@ -223,7 +223,7 @@ export function activate(context: ExtensionContext): void {
   register("snova.buildProject", () => {
     const { project } = targetOf(undefined);
     if (!project) {
-      window.showErrorMessage("No Snovalang project found.");
+      window.showErrorMessage("No Moi project found.");
       return;
     }
     return runSnl("build project", ["build", "--project", project], project);
@@ -232,7 +232,7 @@ export function activate(context: ExtensionContext): void {
   register("snova.runProject", () => {
     const { project } = targetOf(undefined);
     if (!project) {
-      window.showErrorMessage("No Snovalang project found.");
+      window.showErrorMessage("No Moi project found.");
       return;
     }
     return runSnl("run project", ["run", "--project", project], project);
@@ -241,7 +241,7 @@ export function activate(context: ExtensionContext): void {
   register("snova.tidy", (args?: PathArgs) => {
     const { project } = targetOf(args);
     if (!project) {
-      window.showErrorMessage("No mod.sns found for this file.");
+      window.showErrorMessage("No Moi project manifest found for this file.");
       return;
     }
     return runSnl("tidy", ["tidy", "--project", project], project);
@@ -250,7 +250,7 @@ export function activate(context: ExtensionContext): void {
   register("snova.get", (args?: PathArgs & { url?: string }) => {
     const { project } = targetOf(args);
     if (!project) {
-      window.showErrorMessage("No mod.sns found for this file.");
+      window.showErrorMessage("No Moi project manifest found for this file.");
       return;
     }
     const argv = ["get"];

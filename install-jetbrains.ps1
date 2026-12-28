@@ -1,10 +1,10 @@
-# Install the prebuilt Snovalang plugin from the pinned GitHub release into
+# Install the prebuilt Moi plugin from the pinned GitHub release into
 # every JetBrains IDE 2025.2 or newer found for this user. Restart the IDEs
 # afterwards. Open-source IntelliJ IDEA (IdeaIC) and PyCharm CE builds lack the
 # LSP API the plugin uses, so they are skipped.
 $ErrorActionPreference = "Stop"
 
-$url = if ($env:SNOVA_JETBRAINS_URL) { $env:SNOVA_JETBRAINS_URL } else { "https://github.com/moislang/moi-lsp/releases/download/v1.2.0-beta.2/snovalang-jetbrains.zip" }
+$url = if ($env:SNOVA_JETBRAINS_URL) { $env:SNOVA_JETBRAINS_URL } else { "https://github.com/moi-language/moi-lsp/releases/download/v1.2.0-beta.2/snovalang-jetbrains.zip" }
 if ($PSScriptRoot -and $env:MOIS_SKIP_LSP_INSTALL -ne '1') {
     $oldInstallOnly = $env:MOIS_INSTALL_ONLY
     try {
@@ -43,7 +43,7 @@ try {
         $target = Join-Path $plugins $plugin.Name
         if (Test-Path $target) { Remove-Item -Recurse -Force $target }
         Copy-Item -Recurse $plugin.FullName $target
-        Write-Host "Installed Snovalang into $($dir.Name) ($target)"
+        Write-Host "Installed Moi into $($dir.Name) ($target)"
         $count++
     }
     if ($count -eq 0) {
